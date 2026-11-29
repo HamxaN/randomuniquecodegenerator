@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Pocket Arcade</string>
+    <string name="tagline">Four tiny games. One tap to play.</string>
+    <string name="settings">Settings</string>
+    <string name="done">Done</string>
+    <string name="best_n">BEST %1$d</string>
+    <string name="level_n">LEVEL %1$d</string>
+    <string name="pause">Pause</string>
+    <string name="paused">Paused</string>
+    <string name="resume">Resume</string>
+    <string name="restart">Restart</string>
+    <string name="home">Home</string>
+    <string name="game_over">Game over</string>
+    <string name="new_best">New best! 🎉</string>
+    <string name="keep_going">▶ Keep going</string>
+    <string name="play_again">Play again</string>
+    <string name="share">Share</string>
+    <string name="share_text">I scored %1$d in %2$s on Pocket Arcade. Can you beat it?</string>
+    <string name="undo">↶ Undo</string>
+    <string name="hint">💡 Hint ▶</string>
+    <string name="solved">Solved! ✨</string>
+    <string name="solved_body">Level %1$d in %2$d moves</string>
+    <string name="next_level">Next level</string>
+    <string name="ad_not_ready">The video isn\'t ready yet. Try again in a moment.</string>
+    <string name="sound">Sound</string>
+    <string name="haptics">Vibration</string>
+    <string name="privacy_options">Ad privacy choices</string>
+    <string name="remove_ads">Remove ads · %1$s</string>
+    <string name="remove_ads_plain">Remove ads</string>
+    <string name="ads_removed">✓ Ads removed. Thank you!</string>
+    <string name="restore">Restore purchase</string>
+    <string name="billing_unavailable">Purchases need Google Play. Try again when the app is installed from Play.</string>
+    <string name="about_ads">Ads keep Pocket Arcade free. Videos are always your choice (keep going after a crash, puzzle hints). A short ad may appear between runs, never while you play.</string>
+</resources>
