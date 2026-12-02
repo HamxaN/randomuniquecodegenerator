@@ -83,8 +83,9 @@ class ArcadeView(context: Context) : SurfaceView(context), SurfaceHolder.Callbac
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
-        if (event.actionMasked == MotionEvent.ACTION_DOWN && !paused) {
-            withSession { it.touch(event.x, event.y, width, height) }
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> if (!paused) withSession { it.touch(event.x, event.y, width, height) }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> withSession { it.release() }
         }
         return true
     }

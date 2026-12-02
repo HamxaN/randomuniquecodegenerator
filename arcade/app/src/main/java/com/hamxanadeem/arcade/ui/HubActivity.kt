@@ -119,7 +119,7 @@ class HubActivity : AppCompatActivity() {
         Billing.onChange = { showBanner() }
         for ((k, v) in bests) {
             val b = Store.best(this, k)
-            v.text = if (k == GameKind.SORT) getString(R.string.level_n, Store.sortLevel(this)) else getString(R.string.best_n, b)
+            v.text = if (k.puzzle) getString(R.string.level_n, Store.level(this, k)) else getString(R.string.best_n, b)
         }
     }
 

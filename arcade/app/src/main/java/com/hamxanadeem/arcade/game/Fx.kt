@@ -17,6 +17,14 @@ enum class GameKind(val title: String, val tagline: String, val a: Int, val b: I
     FLIP("Flip Dash", "Tap to flip gravity. Dodge the spikes.", 0xFFFF4081.toInt(), 0xFFFFAB40.toInt(), 0xFF2A0A1E.toInt(), 0xFF0C0410.toInt()),
     SORT("Ring Sort", "Sort the rings. Calm, endless puzzles.", 0xFF1DE9B6.toInt(), 0xFF64FFDA.toInt(), 0xFF052523.toInt(), 0xFF02100F.toInt()),
     PULSE("Pulse", "Tap on the beat. Never touch red.", 0xFFFF6EC7.toInt(), 0xFFFFEA00.toInt(), 0xFF240722.toInt(), 0xFF0A0310.toInt()),
+    GLIDE("Glow Glide", "Hold to rise, let go to fall.", 0xFF00E5FF.toInt(), 0xFF76FF03.toInt(), 0xFF04202A.toInt(), 0xFF010A0E.toInt()),
+    LANES("Lane Catch", "Tap left or right. Catch gems, dodge bombs.", 0xFFFFC400.toInt(), 0xFFFF3D00.toInt(), 0xFF2A1A04.toInt(), 0xFF0E0801.toInt()),
+    MIRROR("Laser Mirrors", "Turn mirrors to guide the laser.", 0xFFFF1744.toInt(), 0xFF40C4FF.toInt(), 0xFF1E0610.toInt(), 0xFF080208.toInt()),
+    ECHO("Echo", "Watch the lights. Play them back.", 0xFF651FFF.toInt(), 0xFFF50057.toInt(), 0xFF150828.toInt(), 0xFF07020F.toInt()),
+    ;
+
+    /** Puzzles go by levels instead of high scores. */
+    val puzzle: Boolean get() = this == SORT || this == MIRROR
 }
 
 /** Bright colours for rings, planets and pickups. */

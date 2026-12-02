@@ -21,7 +21,7 @@ import com.hamxanadeem.arcade.data.Store
 import com.hamxanadeem.arcade.game.ArcadeView
 import com.hamxanadeem.arcade.game.GameKind
 import com.hamxanadeem.arcade.game.Session
-import com.hamxanadeem.arcade.game.SortSession
+import com.hamxanadeem.arcade.game.Puzzle
 
 /** Plays one game: the canvas, a pause button, and the game-over / solved panels. */
 class PlayActivity : AppCompatActivity() {
@@ -67,14 +67,14 @@ class PlayActivity : AppCompatActivity() {
         top.addView(bestLabel)
         root.addView(top, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP))
 
-        if (kind == GameKind.SORT) {
+        if (kind.puzzle) {
             val bar = Kit.row(this)
             val m = Kit.dp(this, 6)
             bar.addView(Kit.button(this, getString(R.string.undo)) {
-                view.withSession { (it as SortSession).undo() }
+                view.withSession { (it as Puzzle).undo() }
             }, Kit.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, m))
             bar.addView(Kit.button(this, getString(R.string.restart)) {
-                view.withSession { (it as SortSession).restart() }
+                view.withSession { (it as Puzzle).restart() }
             }, Kit.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f, m))
             bar.addView(Kit.button(this, getString(R.string.hint), kind.a) { hint() }, Kit.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.2f, m))
             bar.setPadding(p, 0, p, Kit.dp(this, 24))
@@ -98,7 +98,7 @@ class PlayActivity : AppCompatActivity() {
     }
 
     private fun start() {
-        val s = Session.create(kind, demo = false, sortLevel = Store.sortLevel(this))
+        val s = Session.create(kind, demo = false, level = Store.level(this, kind))
         s.onCue = { cue -> cue(cue) }
         view.session = s
         view.paused = false
@@ -108,7 +108,7 @@ class PlayActivity : AppCompatActivity() {
     }
 
     private fun updateBest() {
-        bestLabel.text = if (kind == GameKind.SORT) "" else getString(R.string.best_n, Store.best(this, kind))
+        bestLabel.text = if (kind.puzzle) "" else getString(R.string.best_n, Store.best(this, kind))
     }
 
     /** Sound and haptics for a moment in the game (called on the game thread). */
@@ -150,7 +150,7 @@ class PlayActivity : AppCompatActivity() {
     private fun check() {
         if (showing) return
         val s = view.session ?: return
-        if (s is SortSession) {
+        if (s is Puzzle) {
             if (s.justSolved) {
                 s.ackSolved()
                 solved(s)
@@ -238,18 +238,18 @@ class PlayActivity : AppCompatActivity() {
         }
     }
 
-    private fun solved(s: SortSession) {
-        val level = s.game.level
-        Store.setSortLevel(this, level + 1)
+    private fun solved(s: Puzzle) {
+        val level = s.level
+        Store.setLevel(this, kind, level + 1)
         Store.addRun(this)
         Ads.runFinished()
         panel {
             addView(Kit.text(this@PlayActivity, getString(R.string.solved), 28f, bold = true, color = kind.b))
-            addView(Kit.text(this@PlayActivity, getString(R.string.solved_body, level, s.game.moves), 16f, color = 0xCCFFFFFF.toInt()).apply { gravity = Gravity.CENTER })
+            addView(Kit.text(this@PlayActivity, getString(R.string.solved_body, level, s.moves), 16f, color = 0xCCFFFFFF.toInt()).apply { gravity = Gravity.CENTER })
             addButton(getString(R.string.next_level), kind.b) {
                 between {
                     hidePanel()
-                    view.withSession { (it as SortSession).load(level + 1) }
+                    view.withSession { (it as Puzzle).load(level + 1) }
                 }
             }
             addButton(getString(R.string.home)) { between { finish() } }
@@ -264,7 +264,7 @@ class PlayActivity : AppCompatActivity() {
         }
         inAd = true
         Ads.showRewarded(this, onReward = {
-            view.withSession { (it as SortSession).showHint() }
+            view.withSession { (it as Puzzle).showHint() }
         }, onClosed = {
             inAd = false
             Kit.immersive(this)

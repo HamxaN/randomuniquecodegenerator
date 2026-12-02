@@ -1,6 +1,6 @@
 # Pocket Arcade
 
-Four tiny, original one-touch games in one small app. The APK is about 9 MB:
+Eight tiny, original one-touch games in one small app. The APK is about 9 MB:
 there are no image or sound files, because everything is drawn in code and the
 sounds are synthesised on the phone.
 
@@ -10,10 +10,14 @@ sounds are synthesised on the phone.
 | **Flip Dash** | Run a neon corridor. Tap to flip gravity and fall to the ceiling or back to the floor. Dodge the spikes and grab orbs for +25. The speed keeps rising. |
 | **Ring Sort** | A calm puzzle: move coloured rings between pegs until each peg holds one colour. Levels are endless, from 3 colours up to 10. Undo and restart are free. |
 | **Pulse** | Rings grow toward a circle. Tap the moment one meets it: a perfect tap builds your combo, red rings must be left alone, and three misses end the run. |
+| **Glow Glide** | Hold to rise, let go to fall. Fly through a winding cave that slowly closes in, and grab sparks for a bonus. |
+| **Lane Catch** | Three lanes and things falling toward you. Tap left or right to switch lanes, catch gems and stars, and dodge bombs. Catching in a row multiplies the score. |
+| **Laser Mirrors** | A puzzle: tap mirrors to turn them and bend the laser onto the target. Levels are endless and grow from a 5×7 grid to 8×11, with decoy mirrors and walls. Undo is free and hints come from a video. |
+| **Echo** | Nine glowing pads light up in a sequence. Repeat it. Each round adds one step and plays a little faster. |
 
 ## The UI
 
-* **Home screen:** four cards, each showing a live game played by a built-in bot,
+* **Home screen:** eight cards, each showing a live game played by a built-in bot,
   with your best score or puzzle level.
 * **Look:** each game has its own neon palette, glow and particles.
 * **Feel:** sounds and vibration for every catch, flip, perfect tap and crash. Both
@@ -31,6 +35,13 @@ The core logic is pure Kotlin with tests that play each game with a simple bot:
 * **Ring Sort:** every level is checked with a solver before you see it, so it can
   always be solved. Following the hints from any level reaches the solution.
 * **Pulse:** perfect timing never loses a life.
+* **Glow Glide:** the cave never closes below a passable gap and never turns too
+  sharply, and a steady pilot flies 90 seconds.
+* **Lane Catch:** a bomb never blocks every lane, rows never come too close to dodge,
+  and a sharp player survives two minutes.
+* **Laser Mirrors:** levels are built from a hidden solution path, so every one can
+  be solved; none starts solved, and following the hints solves it.
+* **Echo:** a perfect memory keeps going, and one wrong pad ends the run.
 
 ## Ads and "Remove ads"
 
@@ -40,7 +51,7 @@ The rules live in `app/src/main/java/com/hamxanadeem/arcade/ads/Ads.kt`.
   it, before any ad is requested. Settings has an "Ad privacy choices" button
   where required.
 * **Videos are always your choice:** "Keep going" once per run after a crash, or a
-  hint in Ring Sort.
+  hint in Ring Sort and Laser Mirrors.
 * **Interstitials** appear only between runs, never while you play. They are never
   shown in your first 3 runs, at most once per 3 runs and per 2.5 minutes, and
   never right after you chose to watch a video.

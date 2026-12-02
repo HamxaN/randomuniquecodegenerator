@@ -39,6 +39,8 @@ abstract class Session(val kind: GameKind, val demo: Boolean) {
     abstract fun update(dt: Double)
     abstract fun draw(c: Canvas, w: Int, h: Int, now: Long)
     abstract fun touch(x: Float, y: Float, w: Int, h: Int)
+    /** The finger comes up (hold-to-act games). */
+    open fun release() {}
     open fun revive() {}
 
     protected fun emit(cues: MutableList<Cue>, place: (Cue) -> Unit) {
@@ -62,13 +64,30 @@ abstract class Session(val kind: GameKind, val demo: Boolean) {
     }
 
     companion object {
-        fun create(kind: GameKind, demo: Boolean, sortLevel: Int = 1): Session = when (kind) {
+        fun create(kind: GameKind, demo: Boolean, level: Int = 1): Session = when (kind) {
             GameKind.ORBIT -> OrbitSession(demo)
             GameKind.FLIP -> FlipSession(demo)
             GameKind.PULSE -> PulseSession(demo)
-            GameKind.SORT -> SortSession(demo, sortLevel)
+            GameKind.SORT -> SortSession(demo, level)
+            GameKind.GLIDE -> GlideSession(demo)
+            GameKind.LANES -> LanesSession(demo)
+            GameKind.MIRROR -> MirrorSession(demo, level)
+            GameKind.ECHO -> EchoSession(demo)
         }
     }
+}
+
+/** Level-based puzzles: the play screen shows undo, restart and hint for these. */
+interface Puzzle {
+    val level: Int
+    val moves: Int
+    val justSolved: Boolean
+    fun ackSolved()
+    fun load(level: Int)
+    fun restart()
+    fun undo(): Boolean
+    /** Shows a hint; false if none could be found. */
+    fun showHint(): Boolean
 }
 
 /** Shared bits for the three endless games. */
@@ -394,7 +413,7 @@ class PulseSession(demo: Boolean) : EndlessSession<Pulse>(GameKind.PULSE, demo, 
 
 // ---- Ring Sort -------------------------------------------------------------------------
 
-class SortSession(demo: Boolean, level: Int) : Session(GameKind.SORT, demo) {
+class SortSession(demo: Boolean, level: Int) : Session(GameKind.SORT, demo), Puzzle {
     var game: RingSort = RingSort.create(level)
         private set
     var selected = -1
@@ -406,29 +425,31 @@ class SortSession(demo: Boolean, level: Int) : Session(GameKind.SORT, demo) {
     private var demoWait = 0.6
     private var bounce = 0f
     private var bouncePeg = -1
-    var justSolved = false
+    override var justSolved = false
         private set
 
     override val score: Int get() = game.level
     override val over: Boolean get() = false
+    override val level: Int get() = game.level
+    override val moves: Int get() = game.moves
 
-    fun load(level: Int) {
+    override fun load(level: Int) {
         game = RingSort.create(level)
         selected = -1
         hint = null
         justSolved = false
     }
 
-    fun restart() = load(game.level)
+    override fun restart() = load(game.level)
 
-    fun undo(): Boolean {
+    override fun undo(): Boolean {
         val ok = game.undo()
         selected = -1
         hint = null
         return ok
     }
 
-    fun showHint(): Boolean {
+    override fun showHint(): Boolean {
         hint = game.hint()
         selected = -1
         return hint != null
@@ -554,7 +575,7 @@ class SortSession(demo: Boolean, level: Int) : Session(GameKind.SORT, demo) {
     }
 
     /** Clears the "solved" flag once the app has shown the win screen. */
-    fun ackSolved() {
+    override fun ackSolved() {
         justSolved = false
     }
 }

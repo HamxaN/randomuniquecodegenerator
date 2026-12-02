@@ -43,4 +43,11 @@ interface Endless {
 
     /** Brings the player back once (after a rewarded ad). */
     fun revive()
+
+    /** A finger goes down / comes up (for hold-to-act games). Defaults to a tap. */
+    fun press() = tap()
+    fun release() {}
+
+    /** Left (-1) or right (+1), for lane games. Defaults to a tap. */
+    fun steer(dir: Int) = tap()
 }
